@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Study Hub</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span class="logo-icon">📚</span>
+            <span>Study<span class="logo-highlight">Hub</span></span>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <a href="#dashboard" class="menu active">🏠 <span>Dashboard</span></a>
+        <a href="#materials" class="menu">📖 <span>Study Materials</span></a>
+        <a href="#upload" class="menu">⬆️ <span>Upload Materials</span></a>
+
+        <p class="menu-title">ACCOUNT</p>
+
+        <a href="#profile" class="menu">👤 <span>My Profile</span></a>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-bottom-icon">🎓</div>
+            <h4>Student Study Hub</h4>
+            <p>Learn. Share. Grow.</p>
+            <span class="department-tag">COMPUTER SCIENCE</span>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-heading">
+                <span class="page-label"><h1>WELCOME!!</h1></span>
+                <h2>FIND IT. LEARN IT. <span class="tophead">MASTER IT.</span></h2>
+                <p>Discover.Connect.Grow</p>
+            </div>
+
+            <!-- USER PROFILE -->
+            <div class="user" id="userPanel" style="display: none;">
+
+                <div class="avatar" id="userAvatar">S</div>
+
+                <div class="user-info">
+                    <h4 id="userName">Student</h4>
+                    <p id="userRole">Computer Science Student</p>
+                </div>
+
+                <button type="button"
+                        id="logoutBtn"
+                        class="logout-btn">
+                    Logout
+                </button>
+
+            </div>
+
+            <!-- GUEST LINKS -->
+            <div class="guest-links" id="guestLinks">
+                <a href="/login">Login</a>
+                <a href="/register" class="register-link">Register</a>
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard">
+
+            <div class="welcome">
+
+                <div class="welcome-content">
+                    <span class="welcome-tag">COMPUTER SCIENCE DEPARTMENT</span>
+
+                    <h1>Welcome to Student Study Hub 👋</h1>
+
+                    <p>
+                        Your learning space to find study materials,
+                        share knowledge and grow together.
+                    </p>
+
+                    <a href="#materials" class="welcome-button">
+                        Explore Materials <span>→</span>
+                    </a>
+                </div>
+
+                <div class="welcome-decoration">📚</div>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon materials-icon">📚</span>
+                        <span class="stat-label">LIBRARY</span>
+                    </div>
+                    <h2 id="totalMaterials">0</h2>
+                    <p>Total Materials</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon subject-icon">📘</span>
+                        <span class="stat-label">ACADEMICS</span>
+                    </div>
+                    <h2 id="totalSubjects">0</h2>
+                    <p>Available Subjects</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon student-icon">🎓</span>
+                        <span class="stat-label">COMMUNITY</span>
+                    </div>
+                    <h2 id="totalStudents">0</h2>
+                    <p>Students</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon upload-icon">⬆️</span>
+                        <span class="stat-label">CONTRIBUTION</span>
+                    </div>
+                    <h2 id="uploadCount">0</h2>
+                    <p>Your Uploads</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STUDY MATERIALS -->
+        <section id="materials" class="section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">YOUR LIBRARY</span>
+                    <h2>Recent Study Materials</h2>
+                    <p>Discover and download your learning resources.</p>
+                </div>
+            </div>
+
+            <input
+                type="text"
+                id="search"
+                class="search"
+                placeholder="🔍  Search by material title or subject..."
+            >
+
+            <div class="material-grid" id="materialList">
+                <p id="loadingMessage">Loading study materials...</p>
+            </div>
+
+        </section>
+
+
+        <!-- UPLOAD MATERIALS -->
+        <section id="upload" class="section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">SHARE KNOWLEDGE</span>
+                    <h2>Upload Study Materials</h2>
+                    <p>Contribute your notes and question papers to the student community.</p>
+                </div>
+            </div>
+
+            <div class="upload-layout">
+
+                <div class="upload-info">
+                    <div class="upload-info-icon">📤</div>
+                    <h3>Share what you know.</h3>
+                    <p>
+                        Help other Computer Science students learn
+                        by sharing useful notes and academic resources.
+                    </p>
+
+                    <div class="upload-tip">
+                        <span>📄</span>
+                        <div>
+                            <strong>PDF files only</strong>
+                            <p>Upload your study materials in PDF format.</p>
+                        </div>
+                    </div>
+
+                    <div class="upload-tip">
+                        <span>🤝</span>
+                        <div>
+                            <strong>Learn together</strong>
+                            <p>Your materials can help other students.</p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <form id="uploadForm"
+                      class="upload-box"
+                      enctype="multipart/form-data">
+
+                    <h3>Material Details</h3>
+                    <p class="form-description">Enter the details of your study material.</p>
+
+                    <label for="title">Material Title</label>
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        placeholder="Enter material title"
+                        required
+                    >
+
+                    <label for="description">Description</label>
+                    <textarea
+                        id="description"
+                        name="description"
+                        placeholder="Enter a short description"
+                    ></textarea>
+
+<label for="subject">Subject Name</label>
+<input
+    type="text"
+    id="subject"
+    name="subject"
+    placeholder="Enter subject name"
+    required
+>
+
+                    <label for="material_type">Material Type</label>
+                    <select id="material_type" name="material_type" required>
+                        <option value="notes">Notes</option>
+                        <option value="question_paper">Question Paper</option>
+                        <option value="other">Other</option>
+                    </select>
+
+                    <label for="file">Select PDF File</label>
+                    <input
+                        type="file"
+                        id="file"
+                        name="file"
+                        accept=".pdf,application/pdf"
+                        required
+                    >
+
+                    <button type="submit" class="upload-submit">
+                        Upload Material <span>↑</span>
+                    </button>
+
+                    <p id="message"></p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer id="profile">
+            <div class="footer-logo">📚 Student Study Hub</div>
+            <p>Made for Computer Science Students</p>
+            <p class="copyright">
+                © 2026 Student Study Hub | Thank you
+            </p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- EXISTING JAVASCRIPT – KEEP UNCHANGED -->
+<script src="{{ url_for('static', filename='js/static.js') }}"></script>
+
+</body>
+</html>

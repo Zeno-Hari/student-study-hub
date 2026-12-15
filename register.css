@@ -1,0 +1,192 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+}
+
+/* MAIN CONTAINER */
+
+.register-container {
+    width: 100%;
+    max-width: 1050px;
+
+    display: flex;
+
+    background: white;
+
+    border-radius: 15px;
+    overflow: hidden;
+
+    box-shadow: 0 5px 25px #cbd5e1;
+}
+
+/* LEFT SIDE */
+
+.register-left {
+    width: 40%;
+
+    background: linear-gradient(
+        135deg,
+        #172554,
+        #2563eb
+    );
+
+    color: white;
+
+    padding: 55px 35px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.register-left h1 {
+    font-size: 25px;
+    margin-bottom: 65px;
+}
+
+.register-left h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.register-left p {
+    line-height: 1.7;
+}
+
+.features {
+    margin-top: 30px;
+}
+
+.features p {
+    margin-bottom: 12px;
+}
+
+/* RIGHT SIDE */
+
+.register-right {
+    width: 60%;
+    padding: 40px 50px;
+}
+
+.register-right h2 {
+    color: #172554;
+    font-size: 26px;
+}
+
+.subtitle {
+    color: #64748b;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+/* FORM */
+
+form label {
+    display: block;
+    margin: 14px 0 8px;
+
+    font-weight: bold;
+    font-size: 14px;
+}
+
+form input,
+form select {
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+
+    outline: none;
+    background: white;
+}
+
+form input:focus,
+form select:focus {
+    border-color: #2563eb;
+}
+
+/* REGISTER BUTTON */
+
+form button {
+    width: 100%;
+
+    padding: 14px;
+    margin-top: 25px;
+
+    background: #2563eb;
+    color: white;
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 16px;
+    cursor: pointer;
+}
+
+form button:hover {
+    background: #1e40af;
+}
+
+/* MESSAGE */
+
+#message {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* LOGIN LINK */
+
+.login-link {
+    margin-top: 22px;
+    text-align: center;
+    color: #64748b;
+}
+
+.login-link a {
+    color: #2563eb;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 750px) {
+
+    .register-container {
+        flex-direction: column;
+    }
+
+    .register-left,
+    .register-right {
+        width: 100%;
+    }
+
+    .register-left {
+        padding: 30px;
+    }
+
+    .register-left h1 {
+        margin-bottom: 25px;
+    }
+
+    .register-right {
+        padding: 30px;
+    }
+}
